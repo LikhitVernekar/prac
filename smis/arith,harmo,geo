@@ -1,0 +1,93 @@
+#include <iostream>//mmm with gm hm
+using namespace std;
+// Arithmetic Mean
+float mean(int a[], int n)
+{
+    int sum = 0;
+    for(int i = 0; i < n; i++)
+        sum += a[i];
+    return (float)sum / n;
+}
+// Median 
+float median(int a[], int n)
+{
+    if(n % 2 == 0)
+        return (a[n/2] + a[n/2 - 1]) / 2.0;
+    else
+        return a[n/2];
+}
+// Mode
+int mode(int a[], int n)
+{
+    int maxCount = 1, modeVal = a[0];
+    for(int i = 0; i < n; i++)
+    {
+        int count = 1;
+        for(int j = i + 1; j < n; j++)
+        {
+            if(a[i] == a[j])
+                count++;
+        }
+        if(count > maxCount)
+        {
+            maxCount = count;
+            modeVal = a[i];
+        }
+    }
+    if(maxCount == 1)
+        return -1;
+    else
+        return modeVal;
+}
+// Geometric Mean (simple nth-root approximation)
+double geometricMean(int a[], int n)
+{
+    double product = 1.0;
+    for(int i = 0; i < n; i++)
+        product *= a[i];
+    double gm = product;
+    for(int i = 0; i < 10; i++)   // iteration for nth root
+        gm = ((n - 1) * gm + product / gm) / n;
+    return gm;
+}
+
+// Harmonic Mean
+double harmonicMean(int a[], int n)
+{
+    double sum = 0.0;
+    for(int i = 0; i < n; i++)
+        sum += 1.0 / a[i];
+    return n / sum;
+}
+int main()
+{
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+    int a[50];
+    cout << "Enter elements:\n";
+    for(int i = 0; i < n; i++)
+        cin >> a[i];
+    // Manual sorting (Bubble Sort)
+    for(int i = 0; i < n - 1; i++)
+        for(int j = 0; j < n - i - 1; j++)
+            if(a[j] > a[j + 1])
+            {
+                int temp = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = temp;
+            }
+    cout << "\nMean = " << mean(a, n);
+    cout << "\nMedian = " << median(a, n);
+
+    int m = mode(a, n);
+    if(m == -1)
+        cout << "\nMode = Not present";
+    else
+        cout << "\nMode = " << m;
+
+    cout << "\nGeometric Mean = " << geometricMean(a, n);
+    cout << "\nHarmonic Mean = " << harmonicMean(a, n);
+
+    return 0;
+}

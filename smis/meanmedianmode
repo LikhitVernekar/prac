@@ -1,0 +1,59 @@
+#include <iostream>//mean median
+#include <algorithm>
+using namespace std;
+float mean(int a[], int n)
+{
+    int sum = 0;
+    for(int i = 0; i < n; i++)
+        sum += a[i];
+    return (float)sum / n;
+}
+float median(int a[], int n)
+{
+    if(n % 2 == 0)
+        return (a[n/2] + a[n/2 - 1]) / 2.0;
+    else
+        return a[n/2];
+}
+int mode(int a[], int n)
+{
+    int maxCount = 1, mode = a[0];
+    for(int i = 0; i < n; i++)
+    {
+        int count = 1;
+        for(int j = i + 1; j < n; j++)
+        {
+            if(a[i] == a[j])
+                count++;
+        }
+        if(count > maxCount)
+        {
+            maxCount = count;
+            mode = a[i];
+        }
+    }
+    if(maxCount == 1)
+        return -1;   // No mode
+    else
+        return mode;
+}
+int main()
+{
+    int n;
+    cout << "Enter number of elements: ";
+    cin >> n;
+    int a[50];   // Fixed size (safe for practicals)
+    cout << "Enter elements:\n";
+    for(int i = 0; i < n; i++)
+        cin >> a[i];
+    sort(a, a + n);
+    cout << "\nMean = " << mean(a, n);
+    cout << "\nMedian = " << median(a, n);
+    int m = mode(a, n);
+    if(m == -1)
+        cout << "\nMode = Not present";
+    else
+        cout << "\nMode = " << m;
+
+    return 0;
+}

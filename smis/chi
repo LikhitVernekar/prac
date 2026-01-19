@@ -1,0 +1,43 @@
+#include <iostream> //chisquare
+using namespace std;
+int main()
+{
+    int r, c;
+    double obs[10][10], exp[10][10];
+    int rowSum[10] = {0}, colSum[10] = {0}, grandTotal = 0;
+    double chi = 0;
+    cout << "Enter rows and columns: ";
+    cin >> r >> c;
+    cout << "Enter observed frequencies:\n";
+    for(int i = 0; i < r; i++)
+    {
+        for(int j = 0; j < c; j++)
+        {
+            cin >> obs[i][j];
+            rowSum[i] += obs[i][j];
+            colSum[j] += obs[i][j];
+            grandTotal += obs[i][j];
+        }
+    }
+    cout << "\nExpected frequencies:\n";
+    for(int i = 0; i < r; i++)
+    {
+        for(int j = 0; j < c; j++)
+        {
+            exp[i][j] = (rowSum[i] * colSum[j]) / (double)grandTotal;
+            cout << exp[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    for(int i = 0; i < r; i++)
+    {
+        for(int j = 0; j < c; j++)
+        {
+            chi += (obs[i][j] - exp[i][j]) *
+                   (obs[i][j] - exp[i][j]) / exp[i][j];
+        }
+    }
+    cout << "\nChi-Square value = " << chi;
+    return 0;
+}

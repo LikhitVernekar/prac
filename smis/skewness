@@ -1,0 +1,35 @@
+#include <iostream>//kp skewness
+#include <algorithm>
+#include <cmath>
+using namespace std;
+int main()
+{
+    int n;
+    double a[50], mean = 0, median, sd = 0, skew;
+    cout << "Enter number of observations: ";
+    cin >> n;
+    cout << "Enter the data:\n";
+    for(int i = 0; i < n; i++)
+    {
+        cin >> a[i];
+        mean += a[i];
+    }
+    mean = mean / n;
+    // Sort array for median
+    sort(a, a + n);
+    if(n % 2 == 0)
+        median = (a[n/2] + a[n/2 - 1]) / 2;
+    else
+        median = a[n/2];
+    // Standard Deviation
+    for(int i = 0; i < n; i++)
+        sd += (a[i] - mean) * (a[i] - mean);
+    sd = sqrt(sd / n);
+    // Karl Pearson's Coefficient of Skewness
+    skew = (3 * (mean - median)) / sd;
+    cout << "Mean = " << mean << endl;
+    cout << "Median = " << median << endl;
+    cout << "Standard Deviation = " << sd << endl;
+    cout << "Karl Pearson's Coefficient of Skewness = " << skew << endl;
+    return 0;
+}

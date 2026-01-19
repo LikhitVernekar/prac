@@ -1,0 +1,42 @@
+#include <iostream>//rank
+using namespace std;
+int main()
+{
+    int n;
+    double x[20], y[20], rx[20], ry[20];
+    double d, d2 = 0;
+    cout << "Enter number of observations: ";
+    cin >> n;
+    cout << "Enter X values:\n";
+    for(int i = 0; i < n; i++)
+        cin >> x[i];
+    cout << "Enter Y values:\n";
+    for(int i = 0; i < n; i++)
+        cin >> y[i];
+
+    // Ranking X
+    for(int i = 0; i < n; i++)
+    {
+        rx[i] = 1;
+        for(int j = 0; j < n; j++)
+            if(x[j] < x[i])
+                rx[i]++;
+    }
+    // Ranking Y
+    for(int i = 0; i < n; i++)
+    {
+        ry[i] = 1;
+        for(int j = 0; j < n; j++)
+            if(y[j] < y[i])
+                ry[i]++;
+    }
+    // Calculate d^2
+    for(int i = 0; i < n; i++)
+    {
+        d = rx[i] - ry[i];
+        d2 += d * d;
+    }
+    double r = 1 - (6 * d2) / (n * (n*n - 1));
+    cout << "Spearman's Rank Correlation Coefficient = " << r;
+    return 0;
+}
